@@ -15,7 +15,16 @@ public sealed class RoundContext
         _sheet = sheet;
     }
 
-    /// <summary>The player's cards in the order they were obtained: first = Throw, last = Catch.</summary>
+    /// <summary>Points the player scored in a category in earlier rounds.</summary>
+    public int PointsEarlier(string category) => _sheet.CategoryTotal(category);
+
+    /// <summary>Zero-based
+    public int RoundIndex => _sheet.Rounds.Count;
+
+    /// <summary>Whether the site was visited in an earlier round or is on one of this round's cards.</summary>
+    public bool HasVisitedIncludingRound(string site) => HasVisited(site) || Draft.Any(c => c.Site == site);
+
+    /// <summary>The player's cards in
     public IReadOnlyList<Card> Draft { get; }
     public Card Throw => Draft[0];
     public Card Catch => Draft[^1];

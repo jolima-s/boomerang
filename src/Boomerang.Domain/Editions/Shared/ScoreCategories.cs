@@ -8,4 +8,6 @@ public static class ScoreCategories
     public const string Animals = "Animals";
     public const string Activities = "Activities";
     public const string RegionBonus = "Region bonus";
+    // USA Edition
+    public const string CoastToCoast = "Coast to Coast";
 }
